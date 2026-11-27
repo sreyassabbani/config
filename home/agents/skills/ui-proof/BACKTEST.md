@@ -108,6 +108,29 @@ Claude also raised several new items on today's `main` for the owner to judge:
    raised two days later. Because of that, how often a reviewer is wrong can only be
    measured with the owner judging new findings.
 
+## Second run: adding Jain's principle cards (2026-11-27)
+
+The same packets and answer key, with the 29 cards and their example pictures added to
+the guidance. The cards contain none of IA's defects.
+
+| | Claude Opus 5.5 | GPT-6.2 Sol (low) |
+|---|---|---|
+| Known defects caught, old docs only | 7 of 14 | 3 of 14 |
+| Known defects caught, old docs + cards | 5 of 14 | 5 of 14 |
+| …that broke a written rule (with cards) | 4 of 9 | 3 of 9 |
+
+- **The count didn't move in a way 14 items can show.** Claude dropped two it caught
+  the first time (the header scrolling away, taller chat rows); Sol gained two (the
+  opened detail repeating the row, at two versions).
+- **The same reviewer finds different things from run to run,** so one run is a sample.
+- **The cards changed what reviewers looked for.** About half their findings cited a card
+  (Claude 22 of 43, Sol 10 of 23; most often `say-once` and `plain-words`). Claude with the cards proposed grouping
+  rows by day and adding avatars, which the owner later chose. It flagged icon
+  colours that carry no meaning and missing hover feedback on rows. Sol flagged
+  "Stored JSON" as jargon for a non-technical admin.
+- **To measure the cards properly,** use three or more runs per arm, or the forward
+  test on new changes.
+
 ## Next
 
 - **The forward test:** the owner triages the 16 findings on today's `main`
