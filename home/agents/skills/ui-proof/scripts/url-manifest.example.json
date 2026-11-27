@@ -2,7 +2,7 @@
   "out": "runs/gwc-r2",
   "app": {
     "base": "http://localhost:3000",
-    "root": "/Users/sreysus/workflow/ia-app",
+    "root": "/path/to/ia-app",
     "login": {
       "path": "/login",
       "user": "#uniqueId",

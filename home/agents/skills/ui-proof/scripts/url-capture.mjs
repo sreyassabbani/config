@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Capture every viewer × viewport × page in a manifest.
-//   node capture.mjs MANIFEST.json
+//   node url-capture.mjs MANIFEST.json (the `url` adapter: a running app, logged in per viewer)
 // Writes, under the manifest's `out` (relative to the manifest):
 //   manifest.json                     a copy, read by views.mjs
 //   index.tsv                         one row per capture
@@ -9,7 +9,7 @@
 // visible headings and controls with state and box. Finders never get it.
 // Each page gets a fresh tab with a neutral baseline: pointer at (0, 0), focus
 // blurred, reduced motion, animations disabled, the Next dev overlay hidden.
-// Sessions are cached for 6 hours in ~/.cache/ui-review/auth, outside any repo.
+// Sessions are cached for 6 hours in ~/.cache/ui-proof/auth, outside any repo.
 import { chromium } from "playwright-core";
 import { readFileSync, existsSync, mkdirSync, statSync, writeFileSync, appendFileSync, copyFileSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
@@ -30,7 +30,7 @@ const viewportOpts = (vp) => {
 };
 
 const mpath = resolve(process.argv[2] ?? "");
-if (!process.argv[2] || !existsSync(mpath)) { console.error("usage: capture.mjs MANIFEST.json"); process.exit(2); }
+if (!process.argv[2] || !existsSync(mpath)) { console.error("usage: url-capture.mjs MANIFEST.json"); process.exit(2); }
 const m = JSON.parse(readFileSync(mpath, "utf8"));
 const app = m.app;
 const out = resolve(dirname(mpath), m.out ?? ".");
@@ -45,7 +45,7 @@ const password = () => {
   return hit[1];
 };
 
-const authDir = join(process.env.XDG_CACHE_HOME ?? join(homedir(), ".cache"), "ui-review", "auth",
+const authDir = join(process.env.XDG_CACHE_HOME ?? join(homedir(), ".cache"), "ui-proof", "auth",
   new URL(app.base).host.replace(/[^a-z0-9.-]/gi, "_"));
 async function authState(browser, user) {
   mkdirSync(authDir, { recursive: true, mode: 0o700 });
