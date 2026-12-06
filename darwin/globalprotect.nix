@@ -34,6 +34,8 @@ let
 in
 {
   system.activationScripts.postActivation.text = ''
-    ${setup}
+    if ! ${setup}; then
+      echo "GlobalProtect setup failed. See the installer or preference error above." >&2
+    fi
   '';
 }
