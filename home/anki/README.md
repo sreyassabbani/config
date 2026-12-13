@@ -32,5 +32,9 @@ out). Now:
   a short rule (`<hr id="answer">`, which desktop scrolls to)
 - cloze blanks and revealed answers share one highlight, so your eye lands on
   the same spot when the card flips; `Back Extra` is smaller and muted
+- the four Basic note types have an optional `Context` field after their
+  existing fields. Add the field in Anki before applying the templates to a
+  new collection. Context appears below the answer, using the same divider
+  and muted text as Cloze's `Back Extra`
 - light and night mode (`.nightMode`, AnkiDroid's `.night_mode`) via CSS
   variables at the top of `shared.css`
