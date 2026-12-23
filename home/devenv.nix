@@ -16,6 +16,7 @@ let
     "workflow/competitive-programming" = "cpp-python";
     "workflow/competitive-programming/advent-of-code" = "rust";
     "workflow/continued-fractions" = "python";
+    "workflow/hibi" = "js";
     "workflow/playground" = "cpp-python";
     "workflow/research/noneuclidean-disentanglement" = "python";
     "workflow/weft" = "rust";

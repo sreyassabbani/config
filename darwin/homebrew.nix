@@ -29,6 +29,8 @@
     ];
 
     brews = [
+      "antigravity"
+      "claude"
       "ghostscript"
       "mas"
       "bun"
@@ -53,14 +55,15 @@
         name = "onedrive";
         greedy = false;
       }
+      "vorssaint"
       "keycastr"
       "opencode-desktop"
+      "vorssaint"
       # "gcloud-cli"
       "blender"
       # "firefox"
       "helium-browser"
       "hammerspoon"
-      "notion"
       "microsoft-word"
       # "inkscape"
       "obsidian"

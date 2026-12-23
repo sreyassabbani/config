@@ -361,11 +361,11 @@
         "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1795057845,
-        "narHash": "sha256-qW7OVZGb1vuLWMDXyov8r7ZHJiub9zlJo4iDWBne6Ek=",
+        "lastModified": 1796783079,
+        "narHash": "sha256-LgQkD+s2MVCDDyZdGn2BucxRIh8JYOEvAU3dv59u3c8=",
         "owner": "sreyassabbani",
         "repo": "petersen",
-        "rev": "29983482d7ff5cdf1b759944d28ed4fd462e6f5a",
+        "rev": "4d4b721811e4b854de57293e6ef5cdfcea8ee2b5",
         "type": "github"
       },
       "original": {
