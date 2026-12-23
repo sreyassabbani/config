@@ -25,7 +25,6 @@
     just
     jq
     fritzing
-    recordly
     defaultbrowser
     fd
     typescript

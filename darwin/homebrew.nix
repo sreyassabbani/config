@@ -29,8 +29,6 @@
     ];
 
     brews = [
-      "antigravity"
-      "claude"
       "ghostscript"
       "mas"
       "bun"
@@ -58,7 +56,6 @@
       "vorssaint"
       "keycastr"
       "opencode-desktop"
-      "vorssaint"
       # "gcloud-cli"
       "blender"
       # "firefox"
@@ -68,11 +65,9 @@
       # "inkscape"
       "obsidian"
       "discord"
-      "cursor"
       "microsoft-powerpoint"
       # "zoom"
       "skim"
-      "slack"
       "ghostty"
       "iina"
       "google-drive"
@@ -81,6 +76,8 @@
       "notion-calendar"
       "anki"
       "antigravity"
+      "antigravity-cli"
+      "claude-code"
       "codex"
       "chatgpt"
       "the-unarchiver"
