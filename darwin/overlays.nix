@@ -5,7 +5,6 @@ let
     hibi-backup = final.callPackage ../pkgs/hibi-backup.nix { source = inputs.hibi-src; };
     music-cli = final.callPackage ../pkgs/music-cli.nix { };
     tt = final.callPackage ../pkgs/tt.nix { source = inputs.tt-src; };
-    weft = final.callPackage ../pkgs/weft.nix { source = inputs.weft-src; };
   };
 
   # Packages that need a newer nixpkgs than the system pin.

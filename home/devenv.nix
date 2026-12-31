@@ -19,7 +19,6 @@ let
     "workflow/hibi" = "js";
     "workflow/playground" = "cpp-python";
     "workflow/research/noneuclidean-disentanglement" = "python";
-    "workflow/weft" = "rust";
   };
 
   # Hook shells skip hot-reload: its PTY wrapper adds the `devenv watching N files` bar,

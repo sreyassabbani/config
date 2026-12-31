@@ -29,13 +29,6 @@
       flake = false;
     };
 
-    # Markdown language server for the notes vault.
-    # After pushing to weft: `nix flake update weft-src`.
-    weft-src = {
-      url = "github:sreyassabbani/weft";
-      flake = false;
-    };
-
     # Hibi, whose `hibi-backup` backs up the notes vault.
     # After pushing to hibi: `nix flake update hibi-src`.
     hibi-src = {
@@ -71,7 +64,6 @@
       packages.${system} = {
         hibi-backup = pkgs.callPackage ./pkgs/hibi-backup.nix { source = inputs.hibi-src; };
         tt = pkgs.callPackage ./pkgs/tt.nix { source = inputs.tt-src; };
-        weft = pkgs.callPackage ./pkgs/weft.nix { source = inputs.weft-src; };
         mobile-development =
           (import ./pkgs/mobile-development.nix {
             pkgs = import nixpkgs {

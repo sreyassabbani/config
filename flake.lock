@@ -402,8 +402,7 @@
         "nixpkgs": "nixpkgs_3",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "petersen": "petersen",
-        "tt-src": "tt-src",
-        "weft-src": "weft-src"
+        "tt-src": "tt-src"
       }
     },
     "tt-src": {
@@ -417,22 +416,6 @@
       "original": {
         "path": "/Users/sreysus/workflow/tt",
         "type": "path"
-      }
-    },
-    "weft-src": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1795400767,
-        "narHash": "sha256-+isLJObSo/hso2s02rQZeMLB8Wk01UpMcEPsUraN3yo=",
-        "owner": "sreyassabbani",
-        "repo": "weft",
-        "rev": "d81d2422ada90f541f9db3814fc9b8fe5d1db339",
-        "type": "github"
-      },
-      "original": {
-        "owner": "sreyassabbani",
-        "repo": "weft",
-        "type": "github"
       }
     }
   },
