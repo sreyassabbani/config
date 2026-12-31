@@ -47,6 +47,29 @@ let
     '';
   };
 
+  # Run by launchd every minute. Leaves at once, without starting Nushell,
+  # while the status file in the vault says no backup is due (see
+  # weft/sync.nu, which looks again once it holds the lock).
+  # /bin/sh and Apple's jq, which start about twice as fast as Nix's.
+  due = pkgs.writeScript "weft-sync-due" ''
+    #!/bin/sh
+    if /usr/bin/jq -eRs '
+      def whole: type == "number" and . >= 0 and . == floor;
+      length <= 65536 and (fromjson
+        | (.version | whole) and .version >= 1
+          and (.by | type) == "string" and .by != ""
+          and (.next | whole) and .next <= 100000000000
+          and ((now | floor) as $now | $now < .next and .next - $now <= 2 * (
+            if (.interval | whole) and .interval > 0
+            then [([.interval, 60] | max), 604800] | min
+            else 1800
+            end)))
+    ' ${lib.escapeShellArg "${vault}/.git/hibi-backup.json"} >/dev/null 2>&1; then
+      exit 0
+    fi
+    exec ${sync}/bin/weft-sync due
+  '';
+
   # Link styling in Helix; see weft/helix/README.md.
   grammars = [ "daylink" ];
   grammar =
@@ -63,10 +86,10 @@ let
     builtins.readFile "${config.programs.helix.package.runtime}/queries/markdown.inline/${file}"
     + builtins.readFile ./weft/helix/markdown-inline-${file};
 
-  agent = args: extra: {
+  agent = command: extra: {
     enable = true;
     config = {
-      ProgramArguments = [ "${sync}/bin/weft-sync" ] ++ args;
+      ProgramArguments = command;
       StandardOutPath = log;
       StandardErrorPath = log;
     }
@@ -112,7 +135,7 @@ in
   );
 
   launchd.agents = {
-    weft-sync = agent [ ] { StartInterval = 1800; };
-    weft-sync-login = agent [ "login" ] { RunAtLoad = true; };
+    weft-sync = agent [ "${due}" ] { StartInterval = 60; };
+    weft-sync-login = agent [ "${sync}/bin/weft-sync" "login" ] { RunAtLoad = true; };
   };
 }
