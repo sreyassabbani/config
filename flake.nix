@@ -36,6 +36,13 @@
       flake = false;
     };
 
+    # Hibi, whose `hibi-backup` backs up the notes vault.
+    # After pushing to hibi: `nix flake update hibi-src`.
+    hibi-src = {
+      url = "github:sreyassabbani/hibi/native-port";
+      flake = false;
+    };
+
     # Terminal graph editor (Typst/Fletcher export). Keeps its own nixpkgs pin
     # so the build matches the editor's lock. Update: `nix flake update petersen`.
     petersen.url = "github:sreyassabbani/petersen";
@@ -62,6 +69,7 @@
       };
 
       packages.${system} = {
+        hibi-backup = pkgs.callPackage ./pkgs/hibi-backup.nix { source = inputs.hibi-src; };
         tt = pkgs.callPackage ./pkgs/tt.nix { source = inputs.tt-src; };
         weft = pkgs.callPackage ./pkgs/weft.nix { source = inputs.weft-src; };
         mobile-development =

@@ -152,6 +152,23 @@
         "url": "https://flakehub.com/f/cachix/git-hooks.nix/0.1.941"
       }
     },
+    "hibi-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798732913,
+        "narHash": "sha256-PgYZRevBCib7ZI4FX05c26ffhWMgnbyi24Y1b+OykaY=",
+        "owner": "sreyassabbani",
+        "repo": "hibi",
+        "rev": "0ee849a13bf289e5396920385e3424e95df1fd0e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "sreyassabbani",
+        "ref": "native-port",
+        "repo": "hibi",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -377,6 +394,7 @@
     "root": {
       "inputs": {
         "determinate": "determinate",
+        "hibi-src": "hibi-src",
         "home-manager": "home-manager",
         "nix-darwin": "nix-darwin",
         "nix-homebrew": "nix-homebrew",
