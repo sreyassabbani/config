@@ -152,14 +152,19 @@
         "url": "https://flakehub.com/f/cachix/git-hooks.nix/0.1.941"
       }
     },
-    "hibi-src": {
-      "flake": false,
+    "hibi": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "rust-overlay": "rust-overlay"
+      },
       "locked": {
-        "lastModified": 1798732913,
-        "narHash": "sha256-PgYZRevBCib7ZI4FX05c26ffhWMgnbyi24Y1b+OykaY=",
+        "lastModified": 1798774560,
+        "narHash": "sha256-MqdCWm5OKfZl8stZABQ4KwRTWA6M+TrlO+6cja/kcbE=",
         "owner": "sreyassabbani",
         "repo": "hibi",
-        "rev": "0ee849a13bf289e5396920385e3424e95df1fd0e",
+        "rev": "93091eec49e63cb074140f41afbf4eb0f78ed5af",
         "type": "github"
       },
       "original": {
@@ -394,7 +399,7 @@
     "root": {
       "inputs": {
         "determinate": "determinate",
-        "hibi-src": "hibi-src",
+        "hibi": "hibi",
         "home-manager": "home-manager",
         "nix-darwin": "nix-darwin",
         "nix-homebrew": "nix-homebrew",
@@ -403,6 +408,27 @@
         "nixpkgs-unstable": "nixpkgs-unstable",
         "petersen": "petersen",
         "tt-src": "tt-src"
+      }
+    },
+    "rust-overlay": {
+      "inputs": {
+        "nixpkgs": [
+          "hibi",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798708126,
+        "narHash": "sha256-sT3h7y+LNJZb9RojEr6/eHUKUxtVo3RShpQ3IQosz60=",
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "rev": "a1f0647af3cee99ebb5588c72b326ec46437bd9f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "type": "github"
       }
     },
     "tt-src": {

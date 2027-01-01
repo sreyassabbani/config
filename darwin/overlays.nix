@@ -2,7 +2,6 @@
 let
   # Local packages in `pkgs/`; each file is called with `callPackage`.
   local = final: _prev: {
-    hibi-backup = final.callPackage ../pkgs/hibi-backup.nix { source = inputs.hibi-src; };
     music-cli = final.callPackage ../pkgs/music-cli.nix { };
     tt = final.callPackage ../pkgs/tt.nix { source = inputs.tt-src; };
   };
